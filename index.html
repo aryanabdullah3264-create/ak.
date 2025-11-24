@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Maryam 💖</title>
+  <style>
+    :root{
+      --bg1:#2b0006; --bg2:#3f0010;
+      --accent:#e31b23; --accent2:#ff6b81;
+      --card:#fff7f8; --text-dark:#3b0b0f;
+      --glass: rgba(255,255,255,0.06);
+    }
+    html,body{height:100%;margin:0;font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Poppins', Arial; background: linear-gradient(180deg,var(--bg1),var(--bg2)); color:whitesmoke;}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}
+    .app{width:980px;max-width:96vw;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+    
+    /* floating hearts background */
+    .hearts-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .heart{position:absolute;opacity:0.9;font-size:22px;animation:heartFloat linear infinite}
+    @keyframes heartFloat {
+      0%{transform:translateY(110vh) scale(.7);opacity:0}
+      8%{opacity:1}
+      50%{transform:translateY(30vh) scale(1.05)}
+      100%{transform:translateY(-30vh) scale(.6);opacity:0}
+    }
+
+    /* Stage */
+    .stage{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:70vh}
+    .card{width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-sizing:border-box;backdrop-filter: blur(4px);box-shadow: 0 20px 60px rgba(0,0,0,0.6)}
+    
+    /* Splash */
+    .title{font-size:46px;font-weight:900;text-align:center;letter-spacing:1px;color:var(--accent2);text-shadow:0 10px 30px rgba(227,27,35,0.2);margin:6px 0}
+    .subtitle{font-size:18px;text-align:center;color:#ffdede;margin-bottom:18px}
+    .start-btn{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:white;font-weight:800;padding:14px 28px;border-radius:999px;font-size:18px;cursor:pointer;box-shadow:0 12px 40px rgba(227,27,35,0.2);transition:transform 0.2s}
+    .start-btn:hover{transform:scale(1.05)}
+    .start-btn:active{transform:translateY(1px)}
+    .cake{font-size:64px;text-align:center;margin:10px 0;filter:drop-shadow(0 10px 30px rgba(0,0,0,0.5))}
+
+    /* Pages area */
+    .pages{margin-top:10px;min-height:420px;display:flex;align-items:center;justify-content:center}
+    .page{width:100%;padding:22px;border-radius:12px;background:var(--card);color:var(--text-dark);box-shadow:0 10px 30px rgba(0,0,0,0.35);opacity:0;transform:translateY(14px);transition:all .5s ease;display:none}
+    .page.visible{display:block;opacity:1;transform:translateY(0)}
+    .page h2{color:var(--accent);margin:0 0 10px}
+    .note{white-space:pre-wrap;font-size:18px;line-height:1.6;color:#3b0b0f;margin-bottom:16px}
+
+    /* controls */
+    .nav{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;transition:all 0.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white}
+    .btn-ghost{background:transparent;color:white;border:1px solid rgba(255,255,255,0.08)}
+    
+    /* small interactive items */
+    .center{display:flex;align-items:center;justify-content:center}
+    .spinner{width:260px;height:260px;border-radius:50%;background:conic-gradient(rgba(255,109,140,0.12), rgba(255,109,140,0.06));display:grid;place-items:center;position:relative;box-shadow:0 8px 30px rgba(227,27,35,0.12)}
+    .spin-btn{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer;font-weight:800}
+    .wheel-text{position:absolute;inset:24px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:22px}
+    .messages-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .msg{background:#ffeef1;padding:10px;border-radius:10px;color:#6b0011;font-weight:700}
+
+    /* Tap hearts game */
+    .tap-area{min-height:260px;border-radius:12px;background:linear-gradient(180deg,#fff3f4,#fff7f8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .tap-heart{position:absolute;cursor:pointer;user-select:none;font-size:28px;transition:transform 0.2s}
+    .tap-heart:hover{transform:scale(1.2)}
+    .burst{position:absolute;pointer-events:none;font-size:18px;color:var(--accent);animation:burst .8s ease-out}
+    @keyframes burst{0%{transform:scale(.6);opacity:0}30%{opacity:1;transform:scale(1.15)}100%{transform:scale(1.6);opacity:0}}
+
+    /* Love meter */
+    .meter{width:80%;height:26px;background:#ffdfe3;border-radius:999px;overflow:hidden;margin:18px auto;box-shadow:inset 0 -6px 20px rgba(0,0,0,0.05)}
+    .meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
+
+    /* Secret Gift Box */
+    .gift-box-container{display:flex;flex-direction:column;align-items:center;gap:15px;cursor:pointer;padding:20px;transition:transform .3s ease-out}
+    .gift-box{width:120px;height:120px;background:#e31b23;border-radius:10px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.3);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .gift-lid{width:140px;height:30px;background:#ff6b81;border-radius:5px;position:absolute;top:-10px;left:-10px;border:2px solid #e31b23;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .gift-ribbon{position:absolute;inset:0;background:repeating-linear-gradient(90deg, #ffc0cb, #ffc0cb 10px, transparent 10px, transparent 20px)}
+    .gift-box-container:hover .gift-box{transform:scale(1.05)}
+    .gift-open .gift-lid{transform:translateY(-100px) scale(0.8) rotate(15deg)}
+    .gift-open .gift-box{transform:rotate(2deg)}
+    .gift-message{font-size:24px;font-weight:900;text-align:center;color:var(--accent);text-shadow:0 0 10px rgba(227,27,35,0.4);opacity:0;transition:opacity 1s ease 0.5s}
+    .gift-open .gift-message{opacity:1}
+
+    /* NEW: Animated Love Letter */
+    .love-letter{background:#fff9f9;padding:30px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.2);border:2px solid #ffd6dc;max-width:600px;margin:20px auto}
+    .letter-header{text-align:center;margin-bottom:20px;color:var(--accent);font-size:24px;font-weight:900}
+    .typewriter-text{font-size:18px;line-height:1.8;color:var(--text-dark);min-height:300px;white-space:pre-wrap;font-family:'Courier New', monospace}
+    .cursor{display:inline-block;width:2px;height:20px;background:var(--accent);animation:blink 0.7s infinite;margin-left:2px}
+    @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+    .letter-footer{text-align:right;margin-top:25px;font-style:italic;color:var(--accent);font-size:20px;font-weight:700}
+
+    /* NEW: Animated Happy Birthday */
+    .birthday-animation{text-align:center;padding:40px 20px}
+    .birthday-cake{font-size:64px;margin-bottom:30px;animation:beat 1s infinite}
+    .birthday-text{font-size:48px;font-weight:900;color:var(--accent);text-shadow:0 10px 40px rgba(227,27,35,0.3);margin-bottom:20px;min-height:60px}
+    .birthday-emojis{font-size:72px;margin-top:30px}
+
+    /* NEW: Wish Collection Carousel */
+    .wish-carousel{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(135deg, #fff3f4, #fff9f9);padding:30px;min-height:250px}
+    .wish-item{position:absolute;width:100%;padding:20px;box-sizing:border-box;text-align:center;opacity:0;transform:translateX(100%);transition:all 0.5s ease}
+    .wish-item.active{opacity:1;transform:translateX(0);position:relative}
+    .wish-item.prev{opacity:0;transform:translateX(-100%)}
+    .wish-text{font-size:22px;line-height:1.6;color:var(--text-dark);font-weight:600;margin-bottom:15px}
+    .wish-author{font-size:16px;color:var(--accent);font-style:italic;font-weight:700}
+    .carousel-dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#ffd6dc;cursor:pointer;transition:all 0.3s}
+    .dot.active{background:var(--accent);transform:scale(1.3)}
+
+    /* NEW: Virtual Hug Button */
+    .hug-container{display:flex;flex-direction:column;align-items:center;gap:20px;padding:30px}
+    .hug-button{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent2));border:0;color:white;font-size:48px;cursor:pointer;box-shadow:0 15px 50px rgba(227,27,35,0.4);transition:all 0.3s ease;position:relative;overflow:hidden}
+    .hug-button:hover{transform:scale(1.05)}
+    .hug-button:active{transform:scale(0.95)}
+    .hug-button.hugging{animation:hugPulse 0.8s ease-in-out}
+    @keyframes hugPulse{
+      0%,100%{transform:scale(1)}
+      25%{transform:scale(1.15) rotate(5deg)}
+      50%{transform:scale(1.2) rotate(-5deg)}
+      75%{transform:scale(1.15) rotate(5deg)}
+    }
+    .hug-message{font-size:24px;color:var(--text-dark);font-weight:700;text-align:center;opacity:0;transition:opacity 0.5s}
+    .hug-message.show{opacity:1}
+    .hug-hearts{position:absolute;inset:0;pointer-events:none}
+    .flying-heart{position:absolute;font-size:24px;opacity:0;animation:flyUp 1.5s ease-out forwards}
+    @keyframes flyUp{
+      0%{transform:translateY(0) scale(0);opacity:0}
+      20%{opacity:1}
+      100%{transform:translateY(-150px) scale(1.5);opacity:0}
+    }
+
+    /* surprise and final page */
+    .glow-text{font-size:28px;font-weight:900;text-align:center;color:var(--accent);text-shadow:0 8px 40px rgba(227,27,35,0.25);margin-bottom:12px}
+    .final-heart{font-size:72px;animation:beat 1s infinite}
+    @keyframes beat{0%{transform:scale(.92)}50%{transform:scale(1.06)}100%{transform:scale(.92)}}
+    .confetti-piece{position:absolute;pointer-events:none}
+
+    /* responsiveness */
+    @media (max-width:900px){
+      .title{font-size:32px}
+      .spinner{width:220px;height:220px}
+      .hug-button{width:150px;height:150px;font-size:36px}
+      .birthday-text{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app">
+      <div class="hearts-bg" id="heartsBg"></div>
+
+      <div class="stage">
+        <div class="card" id="splashCard">
+          <div style="text-align:center">
+            <div class="cake">🎉 🎂</div>
+            <h1 class="title" id="mainTitle">Happy Birthday, Maryam 💕</h1>
+            <p class="subtitle">A little surprise made just for you — press the button below to begin ✨</p>
+            <div style="display:flex;gap:12px;justify-content:center">
+              <button class="start-btn" id="startBtn">Start Surprise 💖</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pages">
+          <div class="page" id="page2">
+            <h2>Page 1 — A Special Wish</h2>
+            <div class="note" id="wishNote">
+When I asked you to be mine, the whole world seemed to stop — it was just you, me, and the beat of my heart. When you said "yes," it felt as if my entire life was touched by a new light. 💫
+
+You are the part of my prayers I didn't even know I needed. You are the most beautiful feeling in my life, the reason behind every smile. Now my every morning begins with thoughts of you, and every night ends in your name. 🌙💖
+
+Thank you for becoming the dearest part of my life. I promise to give you as much respect and love as you truly deserve. You are not just my love anymore — you are my future wife… and there is nothing in this world more beautiful than that. 💍❤️
+            </div>
+          </div>
+
+          <div class="page" id="page3">
+            <h2>Page 2 — Spin the Heart 💞</h2>
+            <p style="text-align:center;margin-bottom:15px">Spin the wheel to reveal beautiful love messages! 💕</p>
+            <div class="center" style="flex-direction:column;gap:12px">
+              <div class="spinner" id="spinner">
+                <div class="wheel-text" id="wheelText">
+                  <div id="wheelMsg" style="font-weight:800;color:#6b0011;font-size:16px;padding:10px">Click SPIN to reveal a loving message ✨</div>
+                </div>
+                <button class="spin-btn" id="spinBtn">SPIN ❤️</button>
+              </div>
+              <ul class="messages-list" id="spinHistory" style="max-width:420px"></ul>
+            </div>
+          </div>
+
+          <div class="page" id="page4">
+            <h2>Page 3 — Tap the Hearts</h2>
+            <p style="margin-top:0">Tap the floating hearts — each tap bursts a short love message.</p>
+            <div class="tap-area" id="tapArea"></div>
+          </div>
+
+          <div class="page" id="page5">
+            <h2>Page 4 — Love Meter</h2>
+            <p>Press "Fill Love" to fill the meter. See how much love overflows! ❤️</p>
+            <div class="meter">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <div style="text-align:center">
+              <button class="btn btn-primary" id="fillMeterBtn">Fill Love ❤️</button>
+              <p style="margin-top:10px" id="meterText"></p>
+            </div>
+          </div>
+
+          <div class="page" id="page6">
+            <h2>Page 5 — A Love Letter Just For You 💌</h2>
+            <div class="love-letter">
+              <div class="letter-header">💕 My Dearest Love 💕</div>
+              <div class="typewriter-text" id="letterText"></div>
+              <div class="letter-footer" id="letterSignature"></div>
+            </div>
+            <div style="text-align:center;margin-top:15px">
+              <button class="btn btn-primary" id="replayLetterBtn">Read Again ↻</button>
+            </div>
+          </div>
+
+          <div class="page" id="page7">
+            <h2>Page 6 — Happy Birthday Animation 🎉</h2>
+            <div class="birthday-animation">
+              <div class="birthday-cake">🎂</div>
+              <div id="birthdayText" class="birthday-text"></div>
+              <div class="birthday-emojis">🎈🎊🎁🎉</div>
+              <p style="color:var(--text-dark);font-size:20px;margin-top:30px;font-weight:700">Wishing you the happiest birthday ever! 💖</p>
+            </div>
+          </div>
+
+          <div class="page" id="page8">
+            <h2>Page 7 — Birthday Wishes From My Heart 🎁</h2>
+            <div class="wish-carousel" id="wishCarousel">
+              <div class="wish-item active" data-index="0">
+                <div class="wish-text">"May your birthday be filled with endless joy, laughter, and all the love your heart can hold. You deserve the world and so much more! 🌍💕"</div>
+                <div class="wish-author">— Your Forever Love</div>
+              </div>
+              <div class="wish-item" data-index="1">
+                <div class="wish-text">"With every passing year, you become more beautiful, more amazing, and more precious to me. Happy Birthday, my queen! 👑✨"</div>
+                <div class="wish-author">— Your Biggest Fan</div>
+              </div>
+              <div class="wish-item" data-index="2">
+                <div class="wish-text">"Today we celebrate the day the world became a better place — the day you were born. Thank you for being YOU! 🎉💖"</div>
+                <div class="wish-author">— Your Soulmate</div>
+              </div>
+              <div class="wish-item" data-index="3">
+                <div class="wish-text">"I wish you 365 days of happiness, 8760 hours of love, and countless moments of laughter. Happy Birthday, my everything! 🥳❤️"</div>
+                <div class="wish-author">— Your Best Friend & Lover</div>
+              </div>
+              <div class="wish-item" data-index="4">
+                <div class="wish-text">"Here's to another year of making beautiful memories together, growing stronger in love, and cherishing every moment. I love you! 💍💕"</div>
+                <div class="wish-author">— Your Future Husband</div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+          </div>
+
+          <div class="page" id="page9">
+            <h2>Page 8 — Secret Gift Box 🎁</h2>
+            <p style="text-align:center">Click the gift box to reveal your surprise!</p>
+            <div class="center">
+              <div class="gift-box-container" id="giftBoxContainer">
+                <div class="gift-box">
+                  <div class="gift-lid"></div>
+                  <div class="gift-ribbon"></div>
+                </div>
+                <p style="color:var(--text-dark);font-weight:800">Click Me!</p>
+              </div>
+            </div>
+            <div class="gift-message" id="giftMessage">🌹 You are my greatest gift! 🌹</div>
+          </div>
+
+          <div class="page" id="page10">
+            <h2>Page 9 — Birthday Wishes Wall 💝</h2>
+            <p style="text-align:center">Special wishes just for you on your birthday! 🎂</p>
+            <div style="background:#fff3f4;padding:25px;border-radius:12px;margin:20px 0;min-height:200px">
+              <div style="display:grid;gap:12px">
+                <div style="background:#ffeef1;padding:15px;border-radius:10px;border-left:4px solid var(--accent)">
+                  <p style="color:var(--text-dark);font-weight:700;margin:0">🌟 May this year bring you unlimited happiness and success!</p>
+                </div>
+                <div style="background:#ffeef1;padding:15px;border-radius:10px;border-left:4px solid var(--accent)">
+                  <p style="color:var(--text-dark);font-weight:700;margin:0">💖 You deserve all the love and joy in the world!</p>
+                </div>
+                <div style="background:#ffeef1;padding:15px;border-radius:10px;border-left:4px solid var(--accent)">
+                  <p style="color:var(--text-dark);font-weight:700;margin:0">✨ Every moment with you is a blessing I cherish!</p>
+                </div>
+                <div style="background:#ffeef1;padding:15px;border-radius:10px;border-left:4px solid var(--accent)">
+                  <p style="color:var(--text-dark);font-weight:700;margin:0">🎉 Here's to another amazing year together!</p>
+                </div>
+              </div>
+            </div>
+            <p style="text-align:center;color:var(--text-dark);font-style:italic;font-size:18px">These wishes come straight from my heart! ❤️</p>
+          </div>
+
+          <div class="page" id="page11">
+            <h2>Page 10 — Love Quiz 💕</h2>
+            <p>Let's see how well you know me!</p>
+            <div style="text-align:center">
+              <button class="btn btn-primary" id="startQuizBtn">Start Quiz</button>
+            </div>
+            <div id="quizArea" style="margin-top:20px"></div>
+            <div id="quizResult" style="text-align:center;margin-top:15px;font-weight:800"></div>
+          </div>
+
+          <div class="page" id="page12">
+            <h2>Page 11 — Poem Generator 📝</h2>
+            <p>Choose a style for a special poem just for you:</p>
+            <div style="display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap">
+              <button class="btn btn-primary" data-poem="romantic">Romantic 💕</button>
+              <button class="btn btn-primary" data-poem="sweet">Sweet 🍬</button>
+              <button class="btn btn-primary" data-poem="funny">Funny 😄</button>
+            </div>
+            <div id="poemOutput" style="background:#ffeef1;padding:15px;border-radius:10px;color:var(--text-dark);min-height:80px;white-space:pre-wrap;line-height:1.6"></div>
+          </div>
+
+          <div class="page" id="page13">
+            <h2>Page 12 — Virtual Hug 🤗</h2>
+            <p style="text-align:center">Press the button to send a warm virtual hug! 💕</p>
+            <div class="hug-container">
+              <button class="hug-button" id="hugButton">
+                🤗
+                <div class="hug-hearts" id="hugHearts"></div>
+              </button>
+              <div class="hug-message" id="hugMessage">
+                Sending you the warmest, tightest hug ever! 🤗💕<br/>
+                I wish I could hold you right now! ❤️
+              </div>
+            </div>
+          </div>
+
+          <div class="page" id="page14">
+            <h2>Page 13 — The Final Countdown</h2>
+            <p style="text-align:center">Press the button 3 times to unlock the grand finale! 🎊</p>
+            <div style="text-align:center;margin:30px 0">
+              <button class="btn btn-primary" id="finalCountdownBtn" data-clicks="0" style="font-size:20px;padding:15px 30px">Press Me! (3 Left)</button>
+            </div>
+          </div>
+
+          <div class="page" id="page15">
+            <h2>Grand Finale 🎉</h2>
+            <div style="text-align:center">
+              <div class="final-heart">❤️</div>
+              <p class="glow-text">You Are My Everything!</p>
+              <div class="note">
+Today is your special day, and I want you to know that you are the most precious person in my life. Every moment spent with you is a treasure, and I am grateful for every second we share together.
+
+May this year bring you endless happiness, countless blessings, and all the love your heart can hold. I promise to always be by your side, supporting you, cherishing you, and loving you with all my heart.
+
+Happy Birthday, my beautiful Maryam! Here's to many more wonderful years together. 💖
+
+With Love,
+Aryan ❤️
+              </div>
+              <button class="btn btn-primary" id="restartBtn" style="margin-top:20px">Start Again 🔄</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="nav" id="navControls">
+          <button class="btn btn-ghost" id="prevBtn">← Prev</button>
+          <button class="btn btn-ghost" id="homeBtn">🏠 Home</button>
+          <button class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating hearts in background
+    const heartsBg = document.getElementById('heartsBg');
+    const heartEmojis = ['❤️','💕','💖','💗','💝','💓'];
+    for(let i=0; i<12; i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerText = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.left = (Math.random()*100) + '%';
+      h.style.animationDuration = (8 + Math.random()*8) + 's';
+      h.style.animationDelay = (Math.random()*5) + 's';
+      heartsBg.appendChild(h);
+    }
+
+    /***********************
+     * Built-in Birthday Melody using Web Audio API
+     ***********************/
+    let audioContext = null;
+    let melodyInterval = null;
+    
+    function initAudio(){
+      if(!audioContext){
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+    
+    function playBirthdayMelody(){
+      initAudio();
+      
+      // Happy Birthday melody notes (frequencies in Hz)
+      const melody = [
+        {note: 264, duration: 400}, // C (Happy)
+        {note: 264, duration: 200}, // C (birth)
+        {note: 297, duration: 600}, // D (day)
+        {note: 264, duration: 600}, // C (to)
+        {note: 352, duration: 600}, // F (you)
+        {note: 330, duration: 1200}, // E (pause)
+        
+        {note: 264, duration: 400}, // C (Happy)
+        {note: 264, duration: 200}, // C (birth)
+        {note: 297, duration: 600}, // D (day)
+        {note: 264, duration: 600}, // C (to)
+        {note: 396, duration: 600}, // G (you)
+        {note: 352, duration: 1200}, // F (pause)
+        
+        {note: 264, duration: 400}, // C (Happy)
+        {note: 264, duration: 200}, // C (birth)
+        {note: 528, duration: 600}, // C (high) (day)
+        {note: 440, duration: 600}, // A (to)
+        {note: 352, duration: 600}, // F (you)
+        {note: 330, duration: 600}, // E (Happy)
+        {note: 297, duration: 1200}, // D (birthday)
+        
+        {note: 466, duration: 400}, // Bb (dear)
+        {note: 466, duration: 200}, // Bb
+        {note: 440, duration: 600}, // A (name)
+        {note: 352, duration: 600}, // F
+        {note: 396, duration: 600}, // G
+        {note: 352, duration: 1200}  // F (pause)
+      ];
+      
+      let currentTime = audioContext.currentTime;
+      
+      melody.forEach((note) => {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = note.note;
+        oscillator.type = 'sine';
+        
+        // Envelope for natural sound
+        gainNode.gain.setValueAtTime(0, currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.3, currentTime + 0.01);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration / 1000);
+        
+        oscillator.start(currentTime);
+        oscillator.stop(currentTime + note.duration / 1000);
+        
+        currentTime += note.duration / 1000;
+      });
+      
+      // Total melody duration
+      const totalDuration = melody.reduce((sum, note) => sum + note.duration, 0);
+      
+      // Loop the melody
+      melodyInterval = setTimeout(() => {
+        playBirthdayMelody();
+      }, totalDuration);
+    }
+    
+    function stopBirthdayMelody(){
+      if(melodyInterval){
+        clearTimeout(melodyInterval);
+        melodyInterval = null;
+      }
+      if(audioContext){
+        audioContext.close();
+        audioContext = null;
+      }
+    }
+
+    // Sound effects
+    function playInteractionSound(type){
+      if(!audioContext) initAudio();
+      
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      if(type === 'tap'){
+        osc.frequency.value = 800;
+        gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+      } else if(type === 'win'){
+        osc.frequency.value = 1200;
+        gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      }
+      
+      osc.start(audioContext.currentTime);
+      osc.stop(audioContext.currentTime + 0.3);
+    }
+
+    // Pages navigation
+    let currentPageIndex = 0;
+    const pages = [
+      document.getElementById('page2'),
+      document.getElementById('page3'),
+      document.getElementById('page4'),
+      document.getElementById('page5'),
+      document.getElementById('page6'),
+      document.getElementById('page7'),
+      document.getElementById('page8'),
+      document.getElementById('page9'),
+      document.getElementById('page10'),
+      document.getElementById('page11'),
+      document.getElementById('page12'),
+      document.getElementById('page13'),
+      document.getElementById('page14'),
+      document.getElementById('page15')
+    ];
+
+    function showPage(index){
+      pages.forEach(p => p.classList.remove('visible'));
+      if(index >= 0 && index < pages.length){
+        pages[index].classList.add('visible');
+        currentPageIndex = index;
+        
+        // Start animations when specific pages are shown
+        if(index === 4) startLetterAnimation();
+        if(index === 5) animateBirthdayText();
+      }
+      updateNavButtons();
+    }
+
+    function updateNavButtons(){
+      document.getElementById('prevBtn').disabled = (currentPageIndex === 0);
+      document.getElementById('nextBtn').disabled = (currentPageIndex === pages.length - 1);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', ()=>{
+      document.getElementById('splashCard').style.display = 'none';
+      document.getElementById('navControls').style.display = 'flex';
+      showPage(0);
+      spawnConfettiBurst();
+      
+      // Start birthday melody
+      playBirthdayMelody();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', ()=>{
+      if(currentPageIndex < pages.length - 1){
+        showPage(currentPageIndex + 1);
+      }
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', ()=>{
+      if(currentPageIndex > 0){
+        showPage(currentPageIndex - 1);
+      }
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', ()=>{
+      document.getElementById('splashCard').style.display = 'block';
+      document.getElementById('navControls').style.display = 'none';
+      pages.forEach(p => p.classList.remove('visible'));
+      currentPageIndex = 0;
+      stopBirthdayMelody();
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', ()=>{
+      document.getElementById('homeBtn').click();
+    });
+
+    /***********************
+     * Page 2 - Spin the Heart Logic
+     ***********************/
+    const loveMessages = [
+      "Tum meri zindagi ki sabse khoobsurat ehsaas ho 💕",
+      "Tumhare bina din adhura lagta hai 🌙",
+      "Har pal tumhare saath special hai ✨",
+      "Tum meri dua ho, meri khushi ho 🙏",
+      "Tumhari muskurahat se roshan hota hai mera jahan 😊",
+      "Tum ho toh sab kuch hai 💖"
+    ];
+    
+    let spinCount = 0;
+    document.getElementById('spinBtn').addEventListener('click', ()=>{
+      const spinner = document.getElementById('spinner');
+      const wheelMsg = document.getElementById('wheelMsg');
+      const history = document.getElementById('spinHistory');
+      
+      spinner.style.transform = `rotate(${360 * (spinCount + 3)}deg)`;
+      spinner.style.transition = 'transform 2s cubic-bezier(.2,.8,.3,1)';
+      
+      setTimeout(()=>{
+        const msg = loveMessages[Math.floor(Math.random()*loveMessages.length)];
+        wheelMsg.innerText = msg;
+        const li = document.createElement('li');
+        li.className = 'msg';
+        li.innerText = msg;
+        history.prepend(li);
+        if(history.children.length > 4) history.lastChild.remove();
+        playInteractionSound('win');
+      }, 2000);
+      
+      spinCount++;
+    });
+
+    /***********************
+     * Page 3 - Tap Hearts Logic
+     ***********************/
+    const tapMessages = ["Love U 💕", "You're Special ✨", "Forever 💍", "My Queen 👑", "Angel 😇"];
+    const tapArea = document.getElementById('tapArea');
+    
+    function spawnTapHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'tap-heart';
+      heart.innerText = '❤️';
+      heart.style.left = (10 + Math.random()*80) + '%';
+      heart.style.top = (10 + Math.random()*80) + '%';
+      
+      heart.addEventListener('click', (e)=>{
+        playInteractionSound('tap');
+        const burst = document.createElement('div');
+        burst.className = 'burst';
+        burst.innerText = tapMessages[Math.floor(Math.random()*tapMessages.length)];
+        burst.style.left = e.clientX - tapArea.getBoundingClientRect().left + 'px';
+        burst.style.top = e.clientY - tapArea.getBoundingClientRect().top + 'px';
+        tapArea.appendChild(burst);
+        setTimeout(()=> burst.remove(), 800);
+        heart.remove();
+        setTimeout(spawnTapHeart, 500);
+      });
+      
+      tapArea.appendChild(heart);
+    }
+    
+    for(let i=0; i<5; i++){
+      setTimeout(spawnTapHeart, i*300);
+    }
+
+    /***********************
+     * Page 4 - Love Meter Logic
+     ***********************/
+    let meterLevel = 0;
+    document.getElementById('fillMeterBtn').addEventListener('click', ()=>{
+      const fill = document.getElementById('meterFill');
+      const text = document.getElementById('meterText');
+      
+      if(meterLevel < 100){
+        meterLevel += 25;
+        fill.style.width = meterLevel + '%';
+        
+        if(meterLevel === 100){
+          text.innerText = "💖 Love Meter is FULL! Overflowing with love! 💖";
+          spawnConfettiBurst();
+          playInteractionSound('win');
+        } else {
+          text.innerText = `${meterLevel}% filled...`;
+        }
+      } else {
+        text.innerText = "Already at maximum love! ❤️";
+      }
+    });
+
+    /***********************
+     * Page 5 - Animated Love Letter
+     ***********************/
+    const letterContent = `Every day with you feels like a beautiful dream that I never want to end. Your smile lights up my darkest days, and your laughter is the sweetest melody I've ever heard.
+
+I am so grateful for every moment we share together. You make me want to be a better person, and you inspire me in ways I never thought possible.
+
+On this special day, I want you to know that you are loved beyond measure. You are cherished, appreciated, and adored. Happy Birthday, my beautiful girl!
+
+May this year bring you all the happiness, success, and love that you truly deserve. I promise to be by your side through it all, celebrating your victories and supporting you through challenges.
+
+Thank you for being YOU. Thank you for choosing me. Thank you for making my life so incredibly beautiful.`;
+
+    const signature = "With Love, Aryan ❤️";
+    
+    let letterTyping = false;
+    
+    function startLetterAnimation(){
+      if(letterTyping) return;
+      letterTyping = true;
+      
+      const textElement = document.getElementById('letterText');
+      const signatureElement = document.getElementById('letterSignature');
+      textElement.innerHTML = '';
+      signatureElement.innerHTML = '';
+      
+      let index = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      textElement.appendChild(cursor);
+      
+      function typeWriter(){
+        if(index < letterContent.length){
+          textElement.insertBefore(document.createTextNode(letterContent.charAt(index)), cursor);
+          index++;
+          setTimeout(typeWriter, 30);
+        } else {
+          cursor.remove();
+          setTimeout(()=>{
+            signatureElement.innerText = signature;
+            letterTyping = false;
+          }, 500);
+        }
+      }
+      
+      typeWriter();
+    }
+    
+    document.getElementById('replayLetterBtn').addEventListener('click', startLetterAnimation);
+
+    /***********************
+     * Page 6 - Animated Birthday Text
+     ***********************/
+    function animateBirthdayText(){
+      const text = "HAPPY BIRTHDAY!";
+      const element = document.getElementById('birthdayText');
+      element.innerHTML = '';
+      let index = 0;
+      
+      function addLetter(){
+        if(index < text.length){
+          const span = document.createElement('span');
+          span.innerText = text[index];
+          span.style.display = 'inline-block';
+          span.style.animation = 'bounce 0.5s ease';
+          element.appendChild(span);
+          index++;
+          setTimeout(addLetter, 150);
+        }
+      }
+      
+      const style = document.createElement('style');
+      style.innerHTML = '@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}';
+      document.head.appendChild(style);
+      
+      addLetter();
+    }
+
+    /***********************
+     * Page 7 - Wish Collection Carousel
+     ***********************/
+    let currentWishIndex = 0;
+    const totalWishes = 5;
+    
+    function initCarousel(){
+      const dotsContainer = document.getElementById('carouselDots');
+      dotsContainer.innerHTML = '';
+      
+      for(let i = 0; i < totalWishes; i++){
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        if(i === 0) dot.classList.add('active');
+        dot.addEventListener('click', ()=> showWish(i));
+        dotsContainer.appendChild(dot);
+      }
+      
+      setInterval(()=>{
+        showWish((currentWishIndex + 1) % totalWishes);
+      }, 5000);
+    }
+    
+    function showWish(index){
+      const wishes = document.querySelectorAll('.wish-item');
+      const dots = document.querySelectorAll('.dot');
+      
+      wishes.forEach((wish, i) => {
+        wish.classList.remove('active', 'prev');
+        if(i === index){
+          wish.classList.add('active');
+        } else if(i < index){
+          wish.classList.add('prev');
+        }
+      });
+      
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+      
+      currentWishIndex = index;
+    }
+    
+    initCarousel();
+
+    /***********************
+     * Page 8 - Secret Gift Box Logic
+     ***********************/
+    document.getElementById('giftBoxContainer').addEventListener('click', ()=>{
+      document.getElementById('giftBoxContainer').classList.add('gift-open');
+      setTimeout(()=>{
+        document.getElementById('giftMessage').style.opacity = '1';
+        spawnConfettiBurst();
+        playInteractionSound('win');
+      }, 500);
+    });
+
+    /***********************
+     * Page 10 - Quiz Logic
+     ***********************/
+    const quizData = [
+        { question: "Tumhare liye sabse special kya hai?", options: ["Tumhari hansi", "Tumhara pyaar", "Tumhari har baat"], answer: "Tumhari har baat", myAnswer: "Tumhari har baat! Chahe choti ho ya badi, sab special hai mere liye. ❤️" },
+        { question: "Main tumse kitna pyaar karta hoon?", options: ["Thoda sa", "Bohot zyada", "Infinity se bhi zyada"], answer: "Infinity se bhi zyada", myAnswer: "Infinity se bhi zyada! Mere pyaar ki koi had nahi hai. 💕" },
+        { question: "Tumhare bina meri zindagi kaisi hai?", options: ["Boring", "Adhuri", "Bekar"], answer: "Adhuri", myAnswer: "Adhuri! Tum hi meri zindagi ko poora karti ho. 🌟" }
+    ];
+    let currentQuiz = 0;
+    
+    function loadQuizQuestion(index){
+        const q = quizData[index];
+        const quizArea = document.getElementById('quizArea');
+        quizArea.innerHTML = `
+            <h3 style="color:var(--text-dark); margin-top:10px;">Question ${index + 1}/${quizData.length}</h3>
+            <p style="font-size:20px; font-weight:700;">${q.question}</p>
+            <div style="display:flex; flex-direction:column; gap:8px; max-width:250px; margin:10px auto;">
+                ${q.options.map(opt => `<button class="btn btn-ghost quiz-option" data-answer="${opt}" style="color:var(--text-dark); background:#f0f0f0;">${opt}</button>`).join('')}
+            </div>
+        `;
+        document.querySelectorAll('.quiz-option').forEach(btn => {
+            btn.addEventListener('click', handleQuizAnswer);
+        });
+    }
+
+    function handleQuizAnswer(e){
+        const selected = e.target.getAttribute('data-answer');
+        const correct = quizData[currentQuiz].answer;
+        const resultDiv = document.getElementById('quizResult');
+
+        if(selected === correct){
+            let rightAnswerText = quizData[currentQuiz].myAnswer;
+            
+            resultDiv.innerHTML = `<span style="color:var(--accent);">⭐ Right Answer! ${rightAnswerText}</span>`;
+            
+            if(currentQuiz < quizData.length - 1){
+                currentQuiz++;
+                setTimeout(()=> loadQuizQuestion(currentQuiz), 1500);
+            } else {
+                resultDiv.innerHTML = `<span style="color:var(--accent);">🎉 Brilliant! You know me perfectly! (Quiz Complete)</span>`;
+                spawnConfettiBurst();
+            }
+        } else {
+            resultDiv.innerHTML = `<span style="color:#e31b23;">❌ Oh no! Try again.</span>`;
+        }
+    }
+    
+    document.getElementById('startQuizBtn').addEventListener('click', ()=>{
+        document.getElementById('startQuizBtn').style.display = 'none';
+        currentQuiz = 0;
+        loadQuizQuestion(currentQuiz);
+        document.getElementById('quizResult').innerText = '';
+    });
+
+    /***********************
+     * Page 11 - Poem Generator Logic
+     ***********************/
+    const poems = {
+        romantic: "Tum chand ho, tum sitara ho, tum hi meri raahon ka kinara ho. Har pal ka sukoon, har raat ki neend, tum hi meri zindagi ka sabse pyara nazara ho. ❤️",
+        sweet: "Har choti si baat pe hasna, woh masoomiyat tumhari. Duniya ki har khushi meri, bus tumhari ho jaaye yeh meri khuahish saari. 🍬",
+        funny: "Jab main tumse milta hoon, toh mera dil 'Spin the Wheel' ki tarah ghoomta hai. Tum meri life ki 'Love Meter' ho, jo hamesh 100% par rukta hai! 😉"
+    };
+
+    document.querySelectorAll('#page12 .btn-primary').forEach(btn => {
+        btn.addEventListener('click', (e)=>{
+            const type = e.target.getAttribute('data-poem');
+            document.getElementById('poemOutput').innerText = poems[type];
+        });
+    });
+
+    /***********************
+     * Page 12 - Virtual Hug Button
+     ***********************/
+    document.getElementById('hugButton').addEventListener('click', function(){
+      const button = this;
+      const message = document.getElementById('hugMessage');
+      const heartsContainer = document.getElementById('hugHearts');
+      
+      button.classList.add('hugging');
+      
+      if(navigator.vibrate){
+        navigator.vibrate([200, 100, 200, 100, 200]);
+      }
+      
+      message.classList.add('show');
+      
+      for(let i = 0; i < 10; i++){
+        setTimeout(()=>{
+          const heart = document.createElement('div');
+          heart.className = 'flying-heart';
+          heart.innerText = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+          heart.style.left = (Math.random() * 180 - 90) + 'px';
+          heart.style.top = (Math.random() * 180 - 90) + 'px';
+          heart.style.animationDelay = '0s';
+          heartsContainer.appendChild(heart);
+          
+          setTimeout(()=> heart.remove(), 1500);
+        }, i * 100);
+      }
+      
+      playInteractionSound('win');
+      spawnConfettiBurst();
+      
+      setTimeout(()=>{
+        button.classList.remove('hugging');
+        message.classList.remove('show');
+      }, 3000);
+    });
+
+    /***********************
+     * Page 13 - Final Countdown Logic
+     ***********************/
+    document.getElementById('finalCountdownBtn').addEventListener('click', (e)=>{
+        let clicks = parseInt(e.target.getAttribute('data-clicks'));
+        clicks++;
+        e.target.setAttribute('data-clicks', clicks);
+        playInteractionSound('tap');
+
+        if(clicks < 3){
+            e.target.innerText = `Press Me! (${3 - clicks} Left)`;
+            e.target.style.transform = `scale(${1 + clicks * 0.1})`;
+        } else {
+            e.target.innerText = "UNLOCKED! 🎉";
+            spawnConfettiBurst();
+            e.target.disabled = true;
+            setTimeout(()=> showPage(13), 1500);
+        }
+    });
+
+    /***********************
+     * Confetti
+     ***********************/
+    function spawnConfettiBurst(){
+      const container = document.querySelector('.app');
+      for(let i=0;i<40;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = 6 + Math.random()*10;
+        el.style.width = size + 'px';
+        el.style.height = size*1.6 + 'px';
+        el.style.background = (Math.random()>0.5)? '#ff6b81' : '#ffd6dc';
+        el.style.left = (20 + Math.random()*60) + '%';
+        el.style.top = '40%';
+        el.style.opacity = 0.95;
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        el.style.position = 'absolute';
+        container.appendChild(el);
+        const vx = (Math.random()-0.5)*200;
+        const vy = -150 - Math.random()*200;
+        const rot = (Math.random()>0.5)? 360 : -360;
+        el.animate([
+          { transform: `translate(0px,0px) rotate(0deg)`, opacity:1 },
+          { transform: `translate(${vx}px, ${vy}px) rotate(${rot}deg)`, opacity:0 }
+        ], { duration: 1600 + Math.random()*800, easing: 'cubic-bezier(.2,.8,.2,1)'});
+        setTimeout(()=> el.remove(), 2200);
+      }
+    }
+
+    /***********************
+     * Keyboard navigation
+     ***********************/
+    window.addEventListener('keydown', (e)=>{
+      if(document.getElementById('splashCard').style.display !== 'none') return;
+      if(e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+      if(e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+    });
+
+    document.getElementById('navControls').style.display = 'none';
+  </script>
+</body>
+</html>
